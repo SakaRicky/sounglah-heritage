@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 
 import { useI18n } from '../../../i18n'
+import type { TranslationKey } from '../../../i18n'
 import { PublicLessonCard } from '../components/PublicLessonCard'
 import { usePublicLessonsList } from '../hooks/usePublicLessonsList'
 
@@ -25,20 +26,21 @@ function GridIcon() {
 }
 
 const CATEGORIES = [
-  { id: 'all', label: 'All lessons' },
-  { id: 'greetings', label: 'Greetings', keywords: ['greet', 'hello', 'saying', 'ask', 'respond', 'evening', 'morning', 'welcome', 'how are you'] },
-  { id: 'family', label: 'Family', keywords: ['family', 'grandma', 'grandpa', 'father', 'mother', 'child', 'brother', 'sister'] },
-  { id: 'numbers', label: 'Numbers', keywords: ['number', 'one', 'two', 'three', 'count', 'digit', 'fruits'] },
-  { id: 'daily-life', label: 'Daily life', keywords: ['daily', 'life', 'fruit', 'food', 'market', 'buy', 'sell', 'eat', 'drink'] },
-  { id: 'time-dates', label: 'Time & dates', keywords: ['time', 'date', 'day', 'night', 'evening', 'hour', 'minute', 'month', 'year'] },
-  { id: 'culture', label: 'Culture', keywords: ['culture', 'tradition', 'heritage', 'music', 'dance', 'history'] },
-]
+  { id: 'all', labelKey: 'public.lessons.category.all' },
+  { id: 'greetings', labelKey: 'public.lessons.category.greetings', keywords: ['greet', 'hello', 'saying', 'ask', 'respond', 'evening', 'morning', 'welcome', 'how are you'] },
+  { id: 'family', labelKey: 'public.lessons.category.family', keywords: ['family', 'grandma', 'grandpa', 'father', 'mother', 'child', 'brother', 'sister'] },
+  { id: 'numbers', labelKey: 'public.lessons.category.numbers', keywords: ['number', 'one', 'two', 'three', 'count', 'digit', 'fruits'] },
+  { id: 'daily-life', labelKey: 'public.lessons.category.dailyLife', keywords: ['daily', 'life', 'fruit', 'food', 'market', 'buy', 'sell', 'eat', 'drink'] },
+  { id: 'time-dates', labelKey: 'public.lessons.category.timeDates', keywords: ['time', 'date', 'day', 'night', 'evening', 'hour', 'minute', 'month', 'year'] },
+  { id: 'culture', labelKey: 'public.lessons.category.culture', keywords: ['culture', 'tradition', 'heritage', 'music', 'dance', 'history'] },
+] satisfies ReadonlyArray<{ id: string; labelKey: TranslationKey; keywords?: string[] }>
 
 export function PublicLessonsPage() {
   const { t } = useI18n()
   const { lessons, loading, error, reload } = usePublicLessonsList()
   const [search, setSearch] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('all')
+  const chipScrollerRef = useRef<HTMLDivElement>(null)
 
   const filteredLessons = useMemo(() => {
     let list = lessons
@@ -141,41 +143,28 @@ export function PublicLessonsPage() {
       <div className="section relative z-20 -mt-6 pb-16">
         <div className="bg-white border border-sand-100 rounded-card shadow-soft p-5 sm:p-6 lg:p-8">
           
-          {/* Search bar & Filter Dropdown */}
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <div className="relative flex-1">
-              <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2">
-                <SearchIcon />
-              </span>
-              <input
-                id="lessons-search"
-                type="search"
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder={t('public.lessons.search.placeholder')}
-                className="w-full rounded-card border border-sand-200 bg-white py-3 pl-11 pr-4 text-base text-cocoa-800 shadow-soft placeholder:text-cocoa-700/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-500"
-              />
-            </div>
-            
-            <button
-              type="button"
-              className="btn-secondary flex items-center justify-center gap-2 rounded-card border border-sand-200 bg-white px-5 py-3 text-base text-cocoa-800 shadow-soft hover:bg-cream-50/50 shrink-0 font-medium self-stretch sm:self-auto"
-            >
-              {/* Filter Icon */}
-              <svg className="h-5 w-5 text-cocoa-700/60" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.75">
-                <path d="M3 5h14M5 10h10M8 15h4" strokeLinecap="round" />
-              </svg>
-              <span>Filter</span>
-              {/* Chevron Down */}
-              <svg className="h-4 w-4 text-cocoa-700/60" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.75">
-                <path d="M6 8l4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
+          {/* Search bar */}
+          <div className="relative">
+            <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2">
+              <SearchIcon />
+            </span>
+            <input
+              id="lessons-search"
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder={t('public.lessons.search.placeholder')}
+              aria-label={t('public.lessons.search.label')}
+              className="focus-ring w-full rounded-card border border-sand-200 bg-white py-3 pl-11 pr-4 text-base text-cocoa-800 shadow-soft placeholder:text-cocoa-700/55"
+            />
           </div>
 
           {/* Interactive Categories Chips Horizontal Scroller */}
           <div className="relative mt-6 flex items-center">
-            <div className="flex-1 overflow-x-auto scrollbar-none flex gap-2.5 pb-1 select-none">
+            <div
+              ref={chipScrollerRef}
+              className="flex-1 overflow-x-auto scrollbar-none flex gap-2.5 pb-1 select-none"
+            >
               {CATEGORIES.map((cat) => {
                 const isActive = selectedCategory === cat.id
                 return (
@@ -183,6 +172,7 @@ export function PublicLessonsPage() {
                     key={cat.id}
                     type="button"
                     onClick={() => setSelectedCategory(cat.id)}
+                    aria-pressed={isActive}
                     className={`flex items-center rounded-full px-5 py-2.5 text-sm font-medium transition shrink-0 ${
                       isActive
                         ? 'bg-forest-700 text-white shadow-sm'
@@ -190,7 +180,7 @@ export function PublicLessonsPage() {
                     }`}
                   >
                     {cat.id === 'all' && <GridIcon />}
-                    <span>{cat.label}</span>
+                    <span>{t(cat.labelKey)}</span>
                   </button>
                 )
               })}
@@ -199,12 +189,10 @@ export function PublicLessonsPage() {
             <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-12 bg-gradient-to-l from-white to-transparent" />
             <button
               type="button"
+              aria-label={t('public.lessons.category.scroll')}
               className="relative z-10 ml-2 flex h-8 w-8 items-center justify-center rounded-full bg-white border border-sand-100 text-cocoa-700 shadow-sm hover:bg-cream-50 shrink-0"
               onClick={() => {
-                const container = document.querySelector('.scrollbar-none')
-                if (container) {
-                  container.scrollBy({ left: 140, behavior: 'smooth' })
-                }
+                chipScrollerRef.current?.scrollBy({ left: 140, behavior: 'smooth' })
               }}
             >
               <svg className="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2">

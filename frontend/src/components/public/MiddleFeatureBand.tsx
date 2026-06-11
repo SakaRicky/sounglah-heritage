@@ -80,7 +80,7 @@ export function MiddleFeatureBand() {
             </div>
             <div className="mt-auto pt-6">
               <Link
-                to="/login"
+                to="/lessons"
                 className="btn-primary inline-flex w-full items-center justify-center gap-2 rounded-cta py-3 text-sm font-semibold no-underline"
               >
                 {t('middle.continue.cta')}
@@ -202,7 +202,7 @@ export function MiddleFeatureBand() {
             </div>
             <div className="mt-auto pt-6">
               <Link
-                to="/login"
+                to="/lessons"
                 className="btn-primary inline-flex w-full items-center justify-center gap-2 rounded-cta py-3 text-sm font-semibold no-underline"
               >
                 {t('middle.goal.cta')}

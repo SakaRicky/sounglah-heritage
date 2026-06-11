@@ -64,6 +64,13 @@
     --tw-ring-offset-color: theme('colors.cream.hero');
   }
 
+  /* Shared focus treatment for inputs and interactive elements on cream surfaces */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+    --tw-ring-color: theme('colors.forest.accent');
+    --tw-ring-offset-color: theme('colors.cream.50');
+  }
+
   /* Admin sidebar left-edge stripe (horizontal pattern-band rotated vertical) */
   .admin-sidebar-pattern {
     display: none;

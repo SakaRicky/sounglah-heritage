@@ -5,28 +5,39 @@ import { useI18n } from '../../i18n'
 /** Slightly stronger fade on the far left so copy sits on a softer canvas, still clearing before the characters. */
 const HERO_IMAGE_FADE = `linear-gradient(to right, rgba(255,248,236,0.96) 0%, rgba(255,248,236,0.7) 16%, rgba(255,248,236,0.36) 30%, rgba(255,248,236,0.1) 44%, rgba(255,248,236,0) 58%)`
 
-function SocialProof() {
+function CheckIcon() {
+  return (
+    <svg
+      className="h-3.5 w-3.5 shrink-0 text-forest-accent"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.25}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <path d="M3 8.5l3.2 3.2L13 4.5" />
+    </svg>
+  )
+}
+
+function TrustChips() {
   const { t } = useI18n()
+  const chips = ['hero.trust.free', 'hero.trust.audio', 'hero.trust.family'] as const
 
   return (
-    <div className="mt-8 flex flex-wrap items-center gap-4">
-      <div className="flex -space-x-2" aria-hidden>
-        {[0, 1, 2, 3].map((i) => (
-          <div
-            key={i}
-            className="h-10 w-10 rounded-full border-2 border-[#FFF8EC] bg-gradient-to-br from-sand-200 to-sand-300"
-          />
-        ))}
-      </div>
-      <div className="flex items-center gap-2">
-        <p className="text-[#F4B431]" aria-label={t('hero.ratingLabel')}>
-          ★★★★★
-        </p>
-        <p className="text-sm font-semibold text-[#3F3328]">
-          {t('hero.socialProof')}
-        </p>
-      </div>
-    </div>
+    <ul className="mt-8 flex flex-wrap items-center gap-2.5">
+      {chips.map((key) => (
+        <li
+          key={key}
+          className="inline-flex items-center gap-2 rounded-full border border-forest-accent/15 bg-cream-50/80 px-3.5 py-1.5 text-sm font-semibold text-cocoa-body shadow-sm"
+        >
+          <CheckIcon />
+          {t(key)}
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -47,25 +58,25 @@ export function HeroSection() {
               id="hero-heading"
               className="font-serif text-[42px] font-bold leading-[1.05] sm:text-[52px] lg:text-[64px] xl:text-[72px]"
             >
-              <span className="block text-[#1F1A14]">{t('hero.desktopTitleLine1')}</span>
-              <span className="mt-1 block text-[#0F6B3A]">{t('hero.desktopTitleLine2')}</span>
+              <span className="block text-cocoa-ink">{t('hero.desktopTitleLine1')}</span>
+              <span className="mt-1 block text-forest-accent">{t('hero.desktopTitleLine2')}</span>
             </h1>
 
-            <p className="mt-5 text-lg leading-[1.7] text-[#3F3328]">
+            <p className="mt-5 text-lg leading-[1.7] text-cocoa-body">
               {t('hero.description')}
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <Link
                 to="/lessons"
-                className="inline-flex h-[46px] w-full items-center justify-center gap-2 rounded-[14px] bg-[#0F6B3A] px-[26px] py-[14px] text-base font-semibold text-white shadow-button transition hover:bg-[#0c5630] sm:w-auto"
+                className="inline-flex h-[46px] w-full items-center justify-center gap-2 rounded-cta bg-forest-accent px-[26px] py-[14px] text-base font-semibold text-white shadow-button transition hover:bg-forest-accent-hover sm:w-auto"
               >
                 {t('common.startLearning')}
                 <span aria-hidden>→</span>
               </Link>
               <Link
                 to="/#languages"
-                className="inline-flex h-[46px] w-full items-center justify-center gap-2 rounded-[14px] border-2 border-[#0F6B3A] bg-[#FFF8EC] px-[26px] py-[14px] text-base font-semibold text-[#0F6B3A] transition hover:bg-cream-100 sm:w-auto"
+                className="inline-flex h-[46px] w-full items-center justify-center gap-2 rounded-cta border-2 border-forest-accent bg-cream-hero px-[26px] py-[14px] text-base font-semibold text-forest-accent transition hover:bg-cream-100 sm:w-auto"
               >
                 {t('hero.exploreLanguages')}
                 <span aria-hidden className="text-lg">
@@ -74,7 +85,7 @@ export function HeroSection() {
               </Link>
             </div>
 
-            <SocialProof />
+            <TrustChips />
           </div>
         </div>
 

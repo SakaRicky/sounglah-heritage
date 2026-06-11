@@ -65,10 +65,10 @@ export function Navbar() {
 
   const navItems = [
     { label: t('nav.home'), href: '/' },
+    { label: t('nav.lessons'), href: '/lessons' },
     { label: t('nav.languages'), href: '#languages' },
     { label: t('nav.stories'), href: '/stories-cultures' },
     { label: t('nav.about'), href: '#about' },
-    { label: t('nav.blog'), href: '#blog' },
   ] as const
 
   const isItemActive = (href: (typeof navItems)[number]['href']) => {
@@ -76,7 +76,7 @@ export function Navbar() {
       return location.pathname === '/' && !activeHash
     }
     if (href.startsWith('/')) {
-      return location.pathname === href
+      return location.pathname === href || location.pathname.startsWith(`${href}/`)
     }
     return activeHash === href
   }
@@ -90,8 +90,8 @@ export function Navbar() {
   const linkClass = (active: boolean) =>
     `whitespace-nowrap px-1 pb-2 text-sm font-semibold transition ${
       active
-        ? 'border-b-2 border-[#0F6B3A] text-cocoa-800'
-        : 'border-b-2 border-transparent text-cocoa-700 hover:text-[#0F6B3A]'
+        ? 'border-b-2 border-forest-accent text-cocoa-800'
+        : 'border-b-2 border-transparent text-cocoa-700 hover:text-forest-accent'
     }`
 
   const mobileRowClass = (active: boolean) =>
@@ -186,14 +186,14 @@ export function Navbar() {
                 <>
                   <Link
                     to="/admin"
-                    className="flex min-w-0 flex-1 items-center justify-center rounded-button border-2 border-transparent bg-[#0F6B3A] px-2 py-3 text-center text-sm font-semibold text-white shadow-button transition hover:bg-[#0c5630] sm:px-3"
+                    className="flex min-w-0 flex-1 items-center justify-center rounded-button border-2 border-transparent bg-forest-accent px-2 py-3 text-center text-sm font-semibold text-white shadow-button transition hover:bg-forest-accent-hover sm:px-3"
                     onClick={closeMobileMenu}
                   >
                     {t('common.admin')}
                   </Link>
                   <button
                     type="button"
-                    className="flex min-w-0 flex-1 items-center justify-center rounded-button border-2 border-[#0F6B3A] bg-transparent px-2 py-3 text-center text-sm font-semibold text-[#0F6B3A] transition hover:bg-cream-100 sm:px-3"
+                    className="flex min-w-0 flex-1 items-center justify-center rounded-button border-2 border-forest-accent bg-transparent px-2 py-3 text-center text-sm font-semibold text-forest-accent transition hover:bg-cream-100 sm:px-3"
                     onClick={handleLogout}
                   >
                     {t('nav.logout')}
@@ -203,17 +203,17 @@ export function Navbar() {
                 <>
                   <Link
                     to="/login"
-                    className="flex min-w-0 flex-1 items-center justify-center rounded-button border-2 border-[#0F6B3A] bg-transparent px-2 py-3 text-center text-sm font-semibold text-[#0F6B3A] transition hover:bg-cream-100 sm:px-3"
+                    className="flex min-w-0 flex-1 items-center justify-center rounded-button border-2 border-forest-accent bg-transparent px-2 py-3 text-center text-sm font-semibold text-forest-accent transition hover:bg-cream-100 sm:px-3"
                     onClick={closeMobileMenu}
                   >
                     {t('common.login')}
                   </Link>
                   <Link
-                    to="/login"
-                    className="flex min-w-0 flex-1 items-center justify-center rounded-button border-2 border-transparent bg-[#0F6B3A] px-2 py-3 text-center text-sm font-semibold text-white shadow-button transition hover:bg-[#0c5630] sm:px-3"
+                    to="/lessons"
+                    className="flex min-w-0 flex-1 items-center justify-center rounded-button border-2 border-transparent bg-forest-accent px-2 py-3 text-center text-sm font-semibold text-white shadow-button transition hover:bg-forest-accent-hover sm:px-3"
                     onClick={closeMobileMenu}
                   >
-                    {t('common.signUp')}
+                    {t('common.startLearning')}
                   </Link>
                 </>
               )}
@@ -290,13 +290,13 @@ export function Navbar() {
                 <>
                   <Link
                     to="/admin"
-                    className="rounded-button border-2 border-transparent bg-[#0F6B3A] px-4 py-2.5 text-sm font-semibold text-white shadow-button transition hover:bg-[#0c5630] sm:px-5"
+                    className="rounded-button border-2 border-transparent bg-forest-accent px-4 py-2.5 text-sm font-semibold text-white shadow-button transition hover:bg-forest-accent-hover sm:px-5"
                   >
                     {t('common.admin')}
                   </Link>
                   <button
                     type="button"
-                    className="rounded-button border-2 border-[#0F6B3A] bg-transparent px-4 py-2.5 text-sm font-semibold text-[#0F6B3A] transition hover:bg-cream-100 sm:px-5"
+                    className="rounded-button border-2 border-forest-accent bg-transparent px-4 py-2.5 text-sm font-semibold text-forest-accent transition hover:bg-cream-100 sm:px-5"
                     onClick={handleLogout}
                   >
                     {t('nav.logout')}
@@ -306,15 +306,15 @@ export function Navbar() {
                 <>
                   <Link
                     to="/login"
-                    className="rounded-button border-2 border-[#0F6B3A] bg-transparent px-4 py-2.5 text-sm font-semibold text-[#0F6B3A] transition hover:bg-cream-100 sm:px-5"
+                    className="rounded-button border-2 border-forest-accent bg-transparent px-4 py-2.5 text-sm font-semibold text-forest-accent transition hover:bg-cream-100 sm:px-5"
                   >
                     {t('common.login')}
                   </Link>
                   <Link
-                    to="/login"
-                    className="rounded-button border-2 border-transparent bg-[#0F6B3A] px-4 py-2.5 text-sm font-semibold text-white shadow-button transition hover:bg-[#0c5630] sm:px-5"
+                    to="/lessons"
+                    className="rounded-button border-2 border-transparent bg-forest-accent px-4 py-2.5 text-sm font-semibold text-white shadow-button transition hover:bg-forest-accent-hover sm:px-5"
                   >
-                    {t('common.signUp')}
+                    {t('common.startLearning')}
                   </Link>
                 </>
               )}

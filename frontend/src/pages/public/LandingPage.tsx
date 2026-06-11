@@ -1,3 +1,4 @@
+import { Reveal } from '../../components/common/Reveal'
 import { ExploreLanguagesSection } from '../../components/public/ExploreLanguagesSection'
 import { HeroSection } from '../../components/public/HeroSection'
 import { MiddleFeatureBand } from '../../components/public/MiddleFeatureBand'
@@ -19,13 +20,21 @@ export function LandingPage() {
         aria-hidden
       />
 
-      <ExploreLanguagesSection />
+      <Reveal>
+        <ExploreLanguagesSection />
+      </Reveal>
 
-      <StoriesCultureSection />
+      <Reveal>
+        <StoriesCultureSection />
+      </Reveal>
 
-      <MiddleFeatureBand />
+      <Reveal>
+        <MiddleFeatureBand />
+      </Reveal>
 
-      <WhySounglahSection />
+      <Reveal>
+        <WhySounglahSection />
+      </Reveal>
     </>
   )
 }
