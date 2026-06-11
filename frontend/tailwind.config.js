@@ -85,6 +85,15 @@ export default {
         /** 25% wider than prior page width (~2100px at 16px/rem) */
         page: "131.25rem",
       },
+      keyframes: {
+        "fade-in": {
+          from: { opacity: "0", transform: "translateY(8px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+      },
+      animation: {
+        "fade-in": "fade-in 0.45s ease-out both",
+      },
     },
   },
   plugins: [],
