@@ -2,6 +2,12 @@
 
 ## Railway Backend Environment
 
+Configure the Railway backend service with:
+
+- **Root Directory:** `backend`
+- **Python runtime:** pinned by `backend/.python-version`
+- **Start Command:** `flask --app run.py db upgrade && gunicorn run:app --bind 0.0.0.0:$PORT`
+
 Set these variables on the Railway backend service:
 
 - `SECRET_KEY`
