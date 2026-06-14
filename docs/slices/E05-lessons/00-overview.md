@@ -163,8 +163,8 @@ Seed CSVs under `backend/sounglah_extraction/` (`lessons_seed.csv`, `lesson_item
 | S023.6 | Admin lesson items builder screen | Done |
 | S023.7 | Admin create/edit lesson item screen | Done |
 | S023.8 | Public lessons API + listing screen | Done |
-| S023.9 | Public lesson intro screen | Planned |
-| S023.10 | Lesson player shell | Planned |
+| S023.9 | Public lesson intro screen | Done |
+| S023.10 | Lesson player shell | Done |
 | S023.11 | Item renderer: VOCABULARY | Planned |
 | S023.12 | Item renderer: PHRASE | Planned |
 | S023.13 | Item renderer: AUDIO_LISTEN | Planned |
